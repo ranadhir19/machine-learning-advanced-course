@@ -8,7 +8,7 @@ Four parts, as every topic in this course:
 |---|---|---|
 | 1 | Learning Session — Bias and Variance, Taken Apart | `bias_variance.py` (k-NN table, shrinkage table, `--simulate` check) |
 | 2 | Whiteboard — What a Bound Promises, and What No Free Lunch Forbids | `bounds_nfl.py` (sample sizes, epsilon, the four-point count) |
-| 3 | Coding Session | builds the same numbers from scratch |
+| 3 | Coding Session — Building the Numbers from Scratch | `from_scratch.py` (re-simulates the k-NN table, finds the sample sizes by counting, runs the reused-test-set experiment, counts No Free Lunch; `--models 200` for the practice task) |
 | 4 | Tutorial + exercise | `exercise.md` (marked out of 100, pass mark 70) |
 
 ## The reference setting (synthetic)
@@ -25,10 +25,12 @@ Every number in Parts 1 and 2 comes from a constructed teaching example, not fro
 python3 bias_variance.py            # exact table (fractions, printed to 4 places)
 python3 bias_variance.py --simulate # adds a seeded 200,000-trial Monte Carlo check
 python3 bounds_nfl.py               # bound arithmetic and the No Free Lunch enumeration
+python3 from_scratch.py             # Part 3: every number rebuilt by simulation, counting or search
+python3 from_scratch.py --models 200  # Part 3 practice task
 python3 validate.py                 # must print VALIDATE: PASS and exit 0
 ```
 
-Standard-library Python 3 only. No paid tier, account or GPU is needed.
+Standard-library Python 3 only (from_scratch.py needs Python 3.12 or newer for random.binomialvariate; it runs in a few seconds). No paid tier, account or GPU is needed.
 
 ## Key numbers (k-NN at x = 0, noise variance 4)
 

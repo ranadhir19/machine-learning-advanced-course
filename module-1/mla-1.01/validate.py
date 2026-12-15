@@ -29,6 +29,14 @@ best = lambda s2: min((1, 3, 5, 7), key=lambda k: bv.knn_terms(k, Fr(s2))["err_v
 chk("exercise Task 2: best k 3 (noise 9), 5 (noise 36)", best(9) == 3 and best(36) == 5)
 n = bn.nfl_offtraining()
 chk("NFL: 16 targets, 4 consistent, every learner 0.5 off-training", n["n_targets"] == 16 and n["n_consistent"] == 4 and set(n["acc_consistent"].values()) == {0.5} and set(n["acc_all"].values()) == {0.5})
+import from_scratch as fs
+kn = {r["k"]: r for r in (fs.bias_variance_by_simulation(k) for k in (1, 3, 5, 7))}
+chk("Part 3 from scratch: simulated k-NN bias/variance within 3% of the closed forms (k=3, 5, 7; k=1 bias ~0)", abs(kn[1]["bias"]) < 0.05 and all(abs(kn[k]["bias"] - float(t[k]["bias"])) / float(t[k]["bias"]) < 0.03 and abs(kn[k]["variance"] - float(t[k]["var"])) / float(t[k]["var"]) < 0.03 for k in (3, 5, 7)) and abs(kn[1]["variance"] - 4) / 4 < 0.03)
+chk("Part 3 from scratch: counting search gives 2120 / 3501 / 8478", (fs.sample_size_by_search(1000, .05, .05), fs.sample_size_by_search(10**6, .05, .05), fs.sample_size_by_search(1000, .05, .025)) == (2120, 3501, 8478))
+ru = fs.reuse_experiment()
+chk("Part 3 from scratch: best of 50 misses the single-model margin more often than delta, honest margin holds", ru["miss_rate_single_margin"] > 0.05 and ru["miss_rate_honest_margin"] <= 0.05 and ru["average_best_score"] < 0.29 and abs(ru["average_fresh_score"] - 0.30) < 0.002)
+nf = fs.nfl_by_counting()
+chk("Part 3 from scratch: NFL count 16 / 4 / every guess 0.5", nf["targets"] == 16 and nf["consistent"] == 4 and set(nf["accuracy_by_guess"].values()) == {0.5})
 ex = open(os.path.join(here, "exercise.md")).read()
 chk("exercise: pass mark 70/100 and redo routing to Parts 1 and 2", "**Pass mark: 70 out of 100.**" in ex and "Part 1 (Learning Session)" in ex and "Part 2 (Whiteboard)" in ex)
 print("VALIDATE: " + ("PASS" if not fails else "FAIL " + "; ".join(fails)))
