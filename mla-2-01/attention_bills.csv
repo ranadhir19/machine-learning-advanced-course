@@ -1,0 +1,9 @@
+brief,configuration,length,score_entries_per_head,score_bytes_per_head,score_bytes_8_heads,note
+Brief One,full attention,512,262144,524288,4194304,trained and deployed at the same length
+Brief Two,full attention,32768,1073741824,2147483648,17179869184,scores only for one layer
+Brief Two,windowed width 512,32768,16777216,33554432,268435456,64-fold reduction against full attention
+Brief Two,summary positions 64,32768,2097152,4194304,33554432,additional entries every position may attend to
+Brief Three,full attention at training length,2048,4194304,8388608,67108864,training length
+Brief Three,full attention at deployment length,8192,67108864,134217728,1073741824,16-fold growth over the training bill
+Brief Four,full attention,16384,268435456,536870912,4294967296,scores only for one layer
+Brief Four,windowed width 1024 (refused),16384,16777216,33554432,268435456,16-fold cut that excludes references beyond 1024 positions
