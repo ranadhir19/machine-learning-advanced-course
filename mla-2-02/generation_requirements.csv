@@ -1,0 +1,5 @@
+brief,requirement,deciding_evidence,reference_choice,price_named
+1,exact threshold score,"bound -2.239 sits 0.172 below the IW estimate -2.067; flow exact -1.986",flow,"7,308 parameters, about 2.9 times the autoencoder; latent at data dimension"
+2,compressed latent to explore,"flow preserves dimension by construction; VAE latent divergences 0.867 and 1.045",variational autoencoder,"bound pessimism 0.172; 33.5 percent of samples in the gaps; latent use audited per dimension"
+3,sample precision under a test budget,"sample audit: flow 15.8 percent wasted (about 95 of 600) against VAE 33.5 percent (about 201 of 600)",flow,"Brief One constraints plus about 95 wasted samples in 600 remaining"
+4,exact score and compressed latent together,"exactness points to the flow; compression to the autoencoder; each construction forbids the other's property",no single family - governing requirement decides,"the surrender named explicitly: score governs takes the flow; exploration governs takes the autoencoder with scores priced by importance weighting (200 samples per point)"
